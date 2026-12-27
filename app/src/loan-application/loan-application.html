@@ -44,7 +44,7 @@
                 </md-input-container>
                 <br />
                 <div layout="row" flex>
-                    <md-button flex class="md-danger" ng-click="vm.clearForm()">{{ 'label.btn.cancel' | translate }}</md-button>
+                    <md-button type="button" flex class="md-danger" ng-click="vm.cancel()">{{ 'label.btn.cancel' | translate }}</md-button>
                     <md-button type="submit" flex class="md-raised md-primary" ng-disabled="loanApplicationForm.$invalid">{{ 'label.btn.apply' | translate }}</md-button>
                 </div>
 

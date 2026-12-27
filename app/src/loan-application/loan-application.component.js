@@ -2,14 +2,14 @@
     'use strict';
 
     angular.module('selfService')
-        .controller('LoanApplicationCtrl', ['$scope', '$filter', '$mdToast', 'AccountService', 'LoanApplicationService', LoanApplicationCtrl]);
+        .controller('LoanApplicationCtrl', ['$scope', '$filter', '$mdToast', '$state', 'AccountService', 'LoanApplicationService', LoanApplicationCtrl]);
 
     /**
      * @module LoanApplicationCtrl
      * @description
      * Controls Application for Loan
      */
-    function LoanApplicationCtrl($scope, $filter, $mdToast, AccountService, LoanApplicationService) {
+    function LoanApplicationCtrl($scope, $filter, $mdToast, $state, AccountService, LoanApplicationService) {
         var vm = this;
 
         vm.form = {
@@ -23,6 +23,7 @@
         vm.init = init;
         vm.getLoanTemplate = getLoanTemplate;
         vm.clearForm = clearForm;
+        vm.cancel = cancel;
         vm.submit = submit;
 
         init();
@@ -45,6 +46,10 @@
                 vm.form.submittedOnDate = $filter('date','dd MMMM yyyy')(new Date(), 'dd MMMM yyyy');
                 vm.form.expectedDisbursementDate = $filter('date')(new Date(), 'dd MMMM yyyy');
             });
+        }
+
+        function cancel() {
+            $state.go('app.accounts');
         }
 
         function clearForm() {

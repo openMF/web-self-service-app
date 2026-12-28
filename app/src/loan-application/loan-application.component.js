@@ -2,14 +2,14 @@
     'use strict';
 
     angular.module('selfService')
-        .controller('LoanApplicationCtrl', ['$scope', '$filter', '$mdToast', 'AccountService', 'LoanApplicationService', LoanApplicationCtrl]);
+        .controller('LoanApplicationCtrl', ['$scope', '$filter', '$mdToast', '$state', 'AccountService', 'LoanApplicationService', LoanApplicationCtrl]);
 
     /**
      * @module LoanApplicationCtrl
      * @description
      * Controls Application for Loan
      */
-    function LoanApplicationCtrl($scope, $filter, $mdToast, AccountService, LoanApplicationService) {
+    function LoanApplicationCtrl($scope, $filter, $mdToast, $state, AccountService, LoanApplicationService) {
         var vm = this;
 
         vm.form = {
@@ -75,7 +75,7 @@
             };
             var data = Object.assign({}, loanTemp, vm.form);
             LoanApplicationService.loan().save(data).$promise.then(function() {
-                clearForm();
+                $state.go('app.accounts');
                 $mdToast.show(
                     $mdToast.simple()
                         .content("Loan Application Submitted Successfully")

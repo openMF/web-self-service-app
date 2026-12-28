@@ -54,6 +54,6 @@
     "init": "npm install",
     "install": "npm install -g bower && bower install",
     "lint": "eslint app/",
-    "test": "npm run lint"
+    "test": "npm run lint && node tests/loan-application-submit.test.js"
   }
 }
